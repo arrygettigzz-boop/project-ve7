@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decrypt Me</title>
+  <style>
+    body { font-family: monospace; background: #0d1117; color: #c9d1d9; text-align: center; margin-top: 100px; }
+    input, button { background: #161b22; border: 1px solid #30363d; color: #c9d1d9; padding: 10px; border-radius: 6px; }
+    button:hover { background: #238636; color: white; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>🔐 AES-256-CBC Puzzle</h2>
+  <p>Encrypted text:</p>
+  <p style="word-break: break-all;">zcd8RluZlzd5Zttnp4EzL7C//vcuFs1J4SEL1DIn4AtAwj3eVecuGs1joGebdASD</p>
+  <p>Hint: AES-256-CBC → Key = SHA256(lowercase author of the Odyssey)</p>
+
+  <input id="guess" placeholder="Enter decrypted text" size="40" />
+  <button id="check">Check</button>
+  <p id="result"></p>
+
+  <script>
+    const correctPlain = "Congratulations, you solved it!";
+    document.getElementById('check').addEventListener('click', () => {
+      const g = document.getElementById('guess').value;
+      document.getElementById('result').innerText =
+        g === correctPlain ? "🎉 You won! Nice job." : "❌ Try again.";
+    });
+  </script>
+</body>
+</html>
